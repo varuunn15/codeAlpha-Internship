@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top left, rgba(54, 211, 153, 0.28), transparent 34%),
+    linear-gradient(135deg, #f8fafc 0%, #dbeafe 45%, #fef3c7 100%);
+  color: #101827;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.calculator {
+  width: min(92vw, 360px);
+  padding: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.screen {
+  min-height: 112px;
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #111827;
+  color: #f8fafc;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 26px;
+  color: #a7f3d0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  color: #ffffff;
+  font-size: clamp(2rem, 9vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  min-height: 62px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08), 0 8px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.key:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.1), 0 12px 20px rgba(15, 23, 42, 0.12);
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(15, 23, 42, 0.08);
+}
+
+.operator {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.utility {
+  background: #e2e8f0;
+}
+
+.equals {
+  grid-row: span 2;
+  background: #059669;
+  color: #ffffff;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 14px;
+  }
+
+  .key {
+    min-height: 56px;
+    font-size: 1.1rem;
+  }
+}
